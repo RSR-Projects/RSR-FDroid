@@ -18,13 +18,17 @@ export const ScrollHUD: React.FC<ScrollHUDProps> = ({ currentPage }) => {
       setScrollProgress(Math.min(100, Math.max(0, Math.round(progress))));
       setShowHud(window.scrollY > 220);
 
-      // Detect active section on home/knockdock/creator page
+      // Detect active section on home/knockdock/glassdroid/about/creator page
       const sectionIds =
-        currentPage === 'creator'
-          ? ['creator-profile', 'youtube-spotlight', 'music-player', 'bts-gallery', 'daw-setup']
+        currentPage === 'about'
+          ? ['about-hero', 'about-creator-profile', 'featured-projects', 'cyberdeck-lab', 'lab-captures', 'journey-stack', 'find-me-online']
+          : currentPage === 'creator'
+          ? ['about', 'youtube', 'music-player', 'bts-section', 'tools']
           : currentPage === 'knockdock'
-          ? ['hero', 'ecosystem-deck', 'knockdock', 'screenshots', 'fdroid-repo', 'changelog', 'ecosystem']
-          : ['hero', 'ecosystem-deck', 'castdrive', 'screenshots', 'fdroid-repo', 'changelog', 'ecosystem'];
+          ? ['hero', 'ecosystem-deck', 'knockdock', 'screenshots', 'fdroid-repo', 'changelog', 'ecosystem', 'about-creator']
+          : currentPage === 'glassdroid'
+          ? ['hero', 'ecosystem-deck', 'glassdroid', 'screenshots', 'fdroid-repo', 'changelog', 'ecosystem', 'about-creator']
+          : ['hero', 'ecosystem-deck', 'castdrive', 'screenshots', 'fdroid-repo', 'changelog', 'ecosystem', 'about-creator'];
 
       let current = '';
       for (const id of sectionIds) {
@@ -48,6 +52,7 @@ export const ScrollHUD: React.FC<ScrollHUDProps> = ({ currentPage }) => {
   const getSectionLabel = (id: string): string => {
     switch (id) {
       case 'hero':
+      case 'about-hero':
         return 'Overview';
       case 'ecosystem-deck':
         return 'Software Stack';
@@ -55,6 +60,8 @@ export const ScrollHUD: React.FC<ScrollHUDProps> = ({ currentPage }) => {
         return 'CastDrive Engine';
       case 'knockdock':
         return 'KnockDock Engine';
+      case 'glassdroid':
+        return 'GlassDroid Basic';
       case 'screenshots':
         return 'Interface Gallery';
       case 'fdroid-repo':
@@ -63,15 +70,28 @@ export const ScrollHUD: React.FC<ScrollHUDProps> = ({ currentPage }) => {
         return 'Release History';
       case 'ecosystem':
         return 'Ecosystem';
-      case 'creator-profile':
-        return 'Profile';
-      case 'youtube-spotlight':
+      case 'about-creator':
+      case 'about-creator-profile':
+        return 'Focus Areas';
+      case 'featured-projects':
+        return 'Featured Projects';
+      case 'cyberdeck-lab':
+        return 'Cyberdeck Lab';
+      case 'lab-captures':
+        return 'Lab Captures';
+      case 'journey-stack':
+        return 'Journey & Stack';
+      case 'find-me-online':
+        return 'Find Me Online';
+      case 'about':
+        return 'RSR Spectrum';
+      case 'youtube':
         return 'YouTube Releases';
       case 'music-player':
         return 'Audio Studio';
-      case 'bts-gallery':
+      case 'bts-section':
         return 'Behind The Scenes';
-      case 'daw-setup':
+      case 'tools':
         return 'DAW & Equipment';
       default:
         return 'RSR Portal';

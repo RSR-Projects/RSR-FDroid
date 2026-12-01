@@ -6,6 +6,7 @@ Welcome to the official F-Droid repository for RSR-Projects Android applications
 
 * CastDrive
 * KnockDock
+* GlassDroid Basic
 
 ## Repository status
 

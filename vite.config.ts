@@ -18,6 +18,8 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
         knockdock: path.resolve(__dirname, 'knockdock.html'),
+        glassdroid: path.resolve(__dirname, 'glassdroid.html'),
+        about: path.resolve(__dirname, 'about.html'),
         creator: path.resolve(__dirname, 'creator.html'),
         standalone: path.resolve(__dirname, 'standalone.html')
       }

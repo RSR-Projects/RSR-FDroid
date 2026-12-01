@@ -122,3 +122,60 @@ export const knockDockScreenshots: Screenshot[] = [
     desc: 'Clean dark-mode settings organized into collapsible category folders: Background Launch & Power, Card Glass & Surface Optics (10.8 dp), Navigation Dock & Liquid Glass (1.0 dp), Acoustic Knock Detection (65% Gate), Tactile & Audio Feedback, PC Control Module, and System Diagnostics.'
   }
 ];
+
+export const glassDroidScreenshots: Screenshot[] = [
+  {
+    num: 1,
+    src: './assets/glassdroid-screenshots/1.png',
+    title: 'Discover Feed',
+    desc: 'Categorised F-Droid app discovery feed with a translucent floating Liquid Glass top bar, staggered card entrances, and adaptive tinting.'
+  },
+  {
+    num: 2,
+    src: './assets/glassdroid-screenshots/2.png',
+    title: 'Hold-and-Swipe Jelly Bottom Dock',
+    desc: 'Kyant0 dual-backdrop floating navigation capsule (Discover, Search, My Apps) with hold-and-swipe jelly droplet lens refraction and hold-to-open Search.'
+  },
+  {
+    num: 3,
+    src: './assets/glassdroid-screenshots/3.png',
+    title: 'Global Search',
+    desc: 'Fast global app search across enabled F-Droid repositories with live filtering and persistent search history inside translucent glass cards.'
+  },
+  {
+    num: 4,
+    src: './assets/glassdroid-screenshots/4.png',
+    title: 'App Details & Version Selector',
+    desc: 'Parallax app header banner, permissions overview, links, live download progress, and SessionInstaller unattended update controls.'
+  },
+  {
+    num: 5,
+    src: './assets/glassdroid-screenshots/5.png',
+    title: 'My Apps & Updates',
+    desc: 'Track installed F-Droid applications, pending updates, and installation status with elastic touch physics and liquid ripples.'
+  },
+  {
+    num: 6,
+    src: './assets/glassdroid-screenshots/6.png',
+    title: 'Glass Customizer',
+    desc: 'Real-time optical surface controls with Adaptive, Clear, Frosted, Deep, and Custom presets, tint swatches, blur, transparency, refraction, and Reduced Visual Effects mode.'
+  },
+  {
+    num: 7,
+    src: './assets/glassdroid-screenshots/7.png',
+    title: 'Motion Customizer',
+    desc: 'Switch between Normal, Performance, Bouncy, and Custom motion profiles and tune animation intensity, bounce, speed, press depth, release jiggle, and drag stretch.'
+  },
+  {
+    num: 8,
+    src: './assets/glassdroid-screenshots/8.png',
+    title: 'Repositories & Settings',
+    desc: 'Manage F-Droid repositories via URL or QR code scan, configure mirrors, HTTP/SOCKS proxies, DNS cache, screenshot protection, and alternate calculator icon.'
+  },
+  {
+    num: 9,
+    src: './assets/glassdroid-screenshots/9.png',
+    title: 'About GlassDroid Basic',
+    desc: 'RSR Projects identity screen with package details (com.rsrprojects.glassdroid), upstream F-Droid Basic acknowledgements, and GPL-3.0-or-later licences.'
+  }
+];

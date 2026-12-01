@@ -1,16 +1,20 @@
 import React, { useState } from 'react';
 import { Hero } from '../components/Hero';
 import { KnockDockHero } from '../components/KnockDockHero';
+import { GlassDroidHero } from '../components/GlassDroidHero';
 import { StackedDeckSection } from '../components/StackedDeckSection';
 import { KnockDockDeckSection } from '../components/KnockDockDeckSection';
+import { GlassDroidDeckSection } from '../components/GlassDroidDeckSection';
 import { CastDriveShowcase } from '../components/CastDriveShowcase';
 import { KnockDockShowcase } from '../components/KnockDockShowcase';
+import { GlassDroidShowcase } from '../components/GlassDroidShowcase';
 import { ScreenshotGallery } from '../components/ScreenshotGallery';
 import { FDroidSection } from '../components/FDroidSection';
 import { ChangelogSection } from '../components/ChangelogSection';
 import { EcosystemSection } from '../components/EcosystemSection';
 import { CreatorProfile } from '../components/CreatorProfile';
 import { CreatorMusicDeck } from '../components/CreatorMusicDeck';
+import { AboutCreatorSection } from '../components/AboutCreatorSection';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 interface StandalonePageProps {
@@ -22,7 +26,7 @@ export const StandalonePage: React.FC<StandalonePageProps> = ({
   onCopyText,
   onNavigateToSection
 }) => {
-  const [activeTab, setActiveTab] = useState<'all' | 'castdrive' | 'knockdock' | 'creator'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'castdrive' | 'knockdock' | 'glassdroid' | 'about' | 'creator'>('all');
 
   // Trigger scroll reveals whenever the tab switches
   useScrollAnimation(activeTab);
@@ -36,7 +40,7 @@ export const StandalonePage: React.FC<StandalonePageProps> = ({
             <span className="standalone-badge-dot"></span>
             Unified Suite
           </span>
-          <span>CastDrive &bull; KnockDock &bull; Windows PC Client &bull; RSR Spectrum Music</span>
+          <span>CastDrive &bull; KnockDock &bull; GlassDroid Basic &bull; Creator &bull; RSR Spectrum Music</span>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <button
@@ -58,10 +62,22 @@ export const StandalonePage: React.FC<StandalonePageProps> = ({
             KnockDock
           </button>
           <button
+            className={`btn btn-sm ${activeTab === 'glassdroid' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => setActiveTab('glassdroid')}
+          >
+            GlassDroid
+          </button>
+          <button
+            className={`btn btn-sm ${activeTab === 'about' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => setActiveTab('about')}
+          >
+            About Creator
+          </button>
+          <button
             className={`btn btn-sm ${activeTab === 'creator' ? 'btn-primary' : 'btn-ghost'}`}
             onClick={() => setActiveTab('creator')}
           >
-            Creator &amp; Music
+            Music (RSR Spectrum)
           </button>
         </div>
       </div>
@@ -81,6 +97,7 @@ export const StandalonePage: React.FC<StandalonePageProps> = ({
           <EcosystemSection
             onNavigateToCreator={() => setActiveTab('creator')}
             onNavigateToKnockDock={() => setActiveTab('knockdock')}
+            onNavigateToGlassDroid={() => setActiveTab('glassdroid')}
           />
         </>
       )}
@@ -100,6 +117,27 @@ export const StandalonePage: React.FC<StandalonePageProps> = ({
           <EcosystemSection
             onNavigateToCreator={() => setActiveTab('creator')}
             onNavigateToCastDrive={() => setActiveTab('castdrive')}
+            onNavigateToGlassDroid={() => setActiveTab('glassdroid')}
+          />
+        </>
+      )}
+
+      {activeTab === 'glassdroid' && (
+        <>
+          <GlassDroidHero onNavigateToSection={onNavigateToSection} />
+          <GlassDroidDeckSection
+            onNavigateToSection={onNavigateToSection}
+            onNavigateToCastDrive={() => setActiveTab('castdrive')}
+            onNavigateToKnockDock={() => setActiveTab('knockdock')}
+          />
+          <GlassDroidShowcase />
+          <ScreenshotGallery appMode="glassdroid" />
+          <FDroidSection onCopyText={onCopyText} appMode="glassdroid" />
+          <ChangelogSection appMode="glassdroid" />
+          <EcosystemSection
+            onNavigateToCreator={() => setActiveTab('creator')}
+            onNavigateToCastDrive={() => setActiveTab('castdrive')}
+            onNavigateToKnockDock={() => setActiveTab('knockdock')}
           />
         </>
       )}
@@ -114,14 +152,26 @@ export const StandalonePage: React.FC<StandalonePageProps> = ({
           />
           <CastDriveShowcase />
           <KnockDockShowcase />
+          <GlassDroidShowcase />
           <ScreenshotGallery appMode="all" />
           <FDroidSection onCopyText={onCopyText} appMode="all" />
           <ChangelogSection appMode="all" />
           <EcosystemSection
             onNavigateToCreator={() => setActiveTab('creator')}
             onNavigateToKnockDock={() => setActiveTab('knockdock')}
+            onNavigateToGlassDroid={() => setActiveTab('glassdroid')}
           />
         </>
+      )}
+
+      {(activeTab === 'all' || activeTab === 'about') && (
+        <AboutCreatorSection
+          variant="full"
+          onNavigateToCreator={() => setActiveTab('creator')}
+          onNavigateToCastDrive={() => setActiveTab('castdrive')}
+          onNavigateToKnockDock={() => setActiveTab('knockdock')}
+          onNavigateToGlassDroid={() => setActiveTab('glassdroid')}
+        />
       )}
 
       {(activeTab === 'all' || activeTab === 'creator') && (
@@ -129,6 +179,7 @@ export const StandalonePage: React.FC<StandalonePageProps> = ({
           <div className="container">
             <CreatorProfile
               onNavigateHome={() => setActiveTab('castdrive')}
+              onNavigateToAbout={() => setActiveTab('about')}
               onNavigateToSection={onNavigateToSection}
             />
             <CreatorMusicDeck />

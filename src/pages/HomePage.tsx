@@ -6,19 +6,24 @@ import { ScreenshotGallery } from '../components/ScreenshotGallery';
 import { FDroidSection } from '../components/FDroidSection';
 import { ChangelogSection } from '../components/ChangelogSection';
 import { EcosystemSection } from '../components/EcosystemSection';
+import { AboutCreatorSection } from '../components/AboutCreatorSection';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 interface HomePageProps {
   onCopyText: (text: string, successLabel?: string) => void;
+  onNavigateToAbout: () => void;
   onNavigateToCreator: () => void;
   onNavigateToKnockDock: () => void;
+  onNavigateToGlassDroid: () => void;
   onNavigateToSection: (hash: string) => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
   onCopyText,
+  onNavigateToAbout,
   onNavigateToCreator,
   onNavigateToKnockDock,
+  onNavigateToGlassDroid,
   onNavigateToSection
 }) => {
   // Activate scroll-triggered animation observer and parallax
@@ -39,6 +44,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       <EcosystemSection
         onNavigateToCreator={onNavigateToCreator}
         onNavigateToKnockDock={onNavigateToKnockDock}
+        onNavigateToGlassDroid={onNavigateToGlassDroid}
+      />
+      <AboutCreatorSection
+        variant="compact"
+        onNavigateToAbout={onNavigateToAbout}
+        onNavigateToCreator={onNavigateToCreator}
+        onNavigateToKnockDock={onNavigateToKnockDock}
+        onNavigateToGlassDroid={onNavigateToGlassDroid}
       />
     </main>
   );

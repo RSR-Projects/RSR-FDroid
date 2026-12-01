@@ -5,12 +5,14 @@ interface EcosystemSectionProps {
   onNavigateToCreator: () => void;
   onNavigateToKnockDock?: () => void;
   onNavigateToCastDrive?: () => void;
+  onNavigateToGlassDroid?: () => void;
 }
 
 export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
   onNavigateToCreator,
   onNavigateToKnockDock,
-  onNavigateToCastDrive
+  onNavigateToCastDrive,
+  onNavigateToGlassDroid
 }) => {
   return (
     <section id="ecosystem">
@@ -48,6 +50,13 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                           background: 'rgba(16, 185, 129, 0.1)',
                           borderColor: 'rgba(16, 185, 129, 0.25)'
                         }
+                      : proj.title === 'GlassDroid Basic'
+                      ? {
+                          padding: 0,
+                          overflow: 'hidden',
+                          background: 'rgba(56, 189, 248, 0.12)',
+                          borderColor: 'rgba(56, 189, 248, 0.3)'
+                        }
                       : undefined
                   }
                 >
@@ -62,6 +71,15 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                     </svg>
+                  )}
+                  {proj.title === 'GlassDroid Basic' && (
+                    <img
+                      src="./assets/glassdroid-icon.png"
+                      alt="GlassDroid Basic Icon"
+                      width="48"
+                      height="48"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '11px' }}
+                    />
                   )}
                   {proj.title === 'RSR-FDroid' && (
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -103,6 +121,27 @@ export const EcosystemSection: React.FC<EcosystemSectionProps> = ({
                       }}
                     >
                       <span>Open KnockDock Page &rarr;</span>
+                    </a>
+                  )}
+                  {proj.title === 'GlassDroid Basic' && onNavigateToGlassDroid && (
+                    <a
+                      href="./glassdroid.html"
+                      className="btn btn-secondary btn-sm"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigateToGlassDroid();
+                      }}
+                    >
+                      <span>Open GlassDroid Page &rarr;</span>
+                    </a>
+                  )}
+                  {proj.title === 'GlassDroid Basic' && (
+                    <a
+                      href="./fdroid/repo/GlassDroid.apk"
+                      download
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <span>Download APK</span>
                     </a>
                   )}
                   {proj.title === 'CastDrive' && onNavigateToCastDrive && (

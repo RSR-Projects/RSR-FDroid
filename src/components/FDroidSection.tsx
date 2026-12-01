@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 interface FDroidSectionProps {
   onCopyText: (text: string, successLabel?: string) => void;
-  appMode?: 'castdrive' | 'knockdock' | 'all';
+  appMode?: 'castdrive' | 'knockdock' | 'glassdroid' | 'all';
 }
 
 export const FDroidSection: React.FC<FDroidSectionProps> = ({
@@ -30,9 +30,11 @@ export const FDroidSection: React.FC<FDroidSectionProps> = ({
   const appTargetLabel =
     appMode === 'knockdock'
       ? 'KnockDock'
+      : appMode === 'glassdroid'
+      ? 'GlassDroid Basic'
       : appMode === 'castdrive'
       ? 'CastDrive'
-      : 'CastDrive & KnockDock';
+      : 'CastDrive, KnockDock & GlassDroid Basic';
 
   return (
     <section id="fdroid-repo" className="fdroid-section">
@@ -40,7 +42,11 @@ export const FDroidSection: React.FC<FDroidSectionProps> = ({
         <div className="section-header" data-reveal>
           <span className="section-pretitle">Distribution &amp; Updates</span>
           <h2 className="section-title">
-            {appMode === 'knockdock' ? 'Install KnockDock Through F-Droid' : 'Install Through F-Droid'}
+            {appMode === 'knockdock'
+              ? 'Install KnockDock Through F-Droid'
+              : appMode === 'glassdroid'
+              ? 'Install GlassDroid Basic Through F-Droid'
+              : 'Install Through F-Droid'}
           </h2>
           <p className="section-desc">
             RSR-Projects operates an independent F-Droid repository. Adding this repository to your client provides automated updates, cryptographic index verification, and seamless installation for {appTargetLabel}.
@@ -140,14 +146,14 @@ export const FDroidSection: React.FC<FDroidSectionProps> = ({
                     <span className="step-num">1</span>
                     <div className="step-content">
                       <h5>Open F-Droid Settings</h5>
-                      <p>Launch the F-Droid app on your Android device and navigate to <strong>Settings &rarr; Repositories</strong>.</p>
+                      <p>Launch the F-Droid app (or GlassDroid Basic) on your Android device and navigate to <strong>Settings &rarr; Repositories</strong>.</p>
                     </div>
                   </li>
                   <li className="install-step-item">
                     <span className="step-num">2</span>
                     <div className="step-content">
                       <h5>Add Repository</h5>
-                      <p>Tap the <strong>+ (Add)</strong> button in the top right or scan the QR code directly using your phone's camera.</p>
+                      <p>Tap the <strong>+ (Add)</strong> button in the top right or scan the QR code directly using your phone&apos;s camera.</p>
                     </div>
                   </li>
                   <li className="install-step-item">
@@ -385,6 +391,73 @@ export const FDroidSection: React.FC<FDroidSectionProps> = ({
                           <span>GitHub Repository</span>
                         </a>
                         <a href="https://github.com/RSR-Projects/KnockDock/issues" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+                          <span>Issue Tracker</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {(appMode === 'glassdroid' || appMode === 'all') && (
+                <>
+                  {/* GlassDroid Basic Android Download Card */}
+                  <div className="platform-card">
+                    <div className="platform-card-header">
+                      <div className="platform-icon" aria-hidden="true" style={{ padding: 0, overflow: 'hidden', background: 'rgba(56, 189, 248, 0.12)', borderColor: 'rgba(56, 189, 248, 0.3)' }}>
+                        <img
+                          src="./assets/glassdroid-icon.png"
+                          alt="GlassDroid Basic App Icon"
+                          width="36"
+                          height="36"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px' }}
+                        />
+                      </div>
+                      <div className="platform-meta">
+                        <h5>GlassDroid Basic for Android</h5>
+                        <p>v2.0.4 &bull; build 2000054 &bull; GPL-3.0+</p>
+                      </div>
+                    </div>
+                    <div className="platform-details">
+                      Signed Android APK (<code>com.rsrprojects.glassdroid</code>, Android 7.0+) forked from F-Droid Basic with Kyant0 Liquid Glass UI, jelly bottom dock, and Glass &amp; Motion Customizer.
+                    </div>
+                    <div className="platform-actions">
+                      <a href="./fdroid/repo/GlassDroid.apk" className="btn btn-secondary btn-sm" download>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="7 10 12 15 17 10"></polyline>
+                          <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Download GlassDroid.apk</span>
+                      </a>
+                      <a href="https://github.com/RSR-Projects/GlassDroid/releases/tag/v2.0.4" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+                        <span>Release Notes</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  {appMode === 'glassdroid' && (
+                    <div className="platform-card">
+                      <div className="platform-card-header">
+                        <div className="platform-icon" aria-hidden="true">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                          </svg>
+                        </div>
+                        <div className="platform-meta">
+                          <h5>GlassDroid Source &amp; Build</h5>
+                          <p>Jetpack Compose &bull; Material 3 &bull; GPL-3.0+</p>
+                        </div>
+                      </div>
+                      <div className="platform-details">
+                        Full open-source repository on GitHub including Kyant0 backdrop/capsule integration, Fastlane metadata, and upstream F-Droid Basic attribution.
+                      </div>
+                      <div className="platform-actions">
+                        <a href="https://github.com/RSR-Projects/GlassDroid" target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                          <span>GitHub Repository</span>
+                        </a>
+                        <a href="https://github.com/RSR-Projects/GlassDroid/issues" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
                           <span>Issue Tracker</span>
                         </a>
                       </div>

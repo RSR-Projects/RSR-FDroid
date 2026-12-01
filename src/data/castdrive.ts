@@ -133,9 +133,18 @@ export const ecosystemProjects: EcosystemProject[] = [
     isExternal: true
   },
   {
+    title: 'GlassDroid Basic',
+    badge: 'v2.0.4 • Active',
+    description: 'F-Droid Basic fork by RSR Projects featuring an optical Liquid Glass interface powered by Kyant0 AndroidLiquidGlass, fluid spring physics, hold-and-swipe bottom dock, and a Glass & Motion Customizer.',
+    status: 'Primary App • GPL-3.0-or-later',
+    linkText: 'View Repository →',
+    linkUrl: 'https://github.com/RSR-Projects/GlassDroid',
+    isExternal: true
+  },
+  {
     title: 'RSR-FDroid',
     badge: 'Production • Active',
-    description: 'Automated F-Droid third-party repository and GitHub Pages publishing workflow, featuring cryptographic index signing and APK distribution for CastDrive and KnockDock.',
+    description: 'Automated F-Droid third-party repository and GitHub Pages publishing workflow, featuring cryptographic index signing and APK distribution for CastDrive, KnockDock, and GlassDroid Basic.',
     status: 'Infrastructure',
     linkText: 'View Repository →',
     linkUrl: 'https://github.com/RSR-Projects/RSR-FDroid',

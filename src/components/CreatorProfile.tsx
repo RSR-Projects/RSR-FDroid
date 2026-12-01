@@ -2,30 +2,35 @@ import React from 'react';
 
 interface CreatorProfileProps {
   onNavigateHome: () => void;
+  onNavigateToAbout?: () => void;
   onNavigateToSection: (hash: string) => void;
 }
 
-export const CreatorProfile: React.FC<CreatorProfileProps> = ({ onNavigateHome, onNavigateToSection }) => {
+export const CreatorProfile: React.FC<CreatorProfileProps> = ({
+  onNavigateHome,
+  onNavigateToAbout,
+  onNavigateToSection
+}) => {
   return (
     <>
-      {/* Creator Hero */}
+      {/* RSR Spectrum Music Hero */}
       <section className="hero" style={{ paddingBottom: '30px' }}>
         <div className="hero-glow" aria-hidden="true"></div>
         <div className="container">
           <div className="hero-badge-wrap" data-reveal>
             <div className="hero-badge">
               <span className="hero-badge-dot" style={{ background: '#a855f7', boxShadow: '0 0 10px #a855f7' }}></span>
-              <span>Independent Music Production &bull; Creative Coding &bull; Systems Development</span>
+              <span>Independent Music Production &bull; Synth &amp; MIDI &bull; Visualizers</span>
             </div>
           </div>
 
           <h1 className="hero-title" data-reveal data-reveal-delay="1">
-            Sound &amp; Code.<br />
-            <span className="hero-title-gradient">Crafted to Resonate.</span>
+            Sound &amp; Rhythm.<br />
+            <span className="hero-title-gradient">Crafted Without AI.</span>
           </h1>
 
           <p className="hero-lead" data-reveal data-reveal-delay="2">
-            Welcome to the creative showcase of <strong>RSR Spectrum</strong>. Alongside developing open-source applications like CastDrive for Android and Windows, I compose original electronic synth tracks, explore vintage Casio MIDI hardware, and engineer real-time audio visualizers.
+            Welcome to <strong>RSR Spectrum</strong> — the dedicated music production identity kept completely separate from software releases under <strong>RSR-Projects</strong>. Composing original human-crafted Italo Disco, GTA-inspired electronic moods, and Desi Fusion tracks with hardware MIDI experiments and audio-reactive visualizers.
           </p>
 
           <div className="hero-cta" data-reveal data-reveal-delay="3">
@@ -42,28 +47,47 @@ export const CreatorProfile: React.FC<CreatorProfileProps> = ({ onNavigateHome, 
               </svg>
               <span>Watch Music Releases</span>
             </a>
+            {onNavigateToAbout && (
+              <a
+                href="./about.html"
+                className="btn btn-secondary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateToAbout();
+                }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                <span>About the Creator (Software)</span>
+              </a>
+            )}
             <a
               href="./index.html"
-              className="btn btn-secondary"
+              className="btn btn-ghost"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigateHome();
               }}
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
-              </svg>
-              <span>Explore CastDrive &amp; F-Droid</span>
+              <span>Explore RSR-FDroid</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Creator Profile Section */}
+      {/* RSR Spectrum Music Profile Section (Separate Identity from RSR-Projects) */}
       <section id="about" className="creator-section">
         <div className="container">
+          <div className="section-header" data-reveal>
+            <span className="section-pretitle">Music Identity (Separate from RSR-Projects)</span>
+            <h2 className="section-title">RSR Spectrum</h2>
+            <p className="section-desc">
+              A distinct creative identity dedicated to original, human-composed electronic music, synth hardware experiments, and audio-reactive visualizers.
+            </p>
+          </div>
+
           {/* Profile Card */}
           <div className="creator-profile-card" data-reveal>
             <div className="creator-avatar-wrap">
@@ -78,14 +102,14 @@ export const CreatorProfile: React.FC<CreatorProfileProps> = ({ onNavigateHome, 
                 <span>@RSR_Spectrum</span>
               </a>
               <p className="creator-bio">
-                Independent software developer, music creator, and technology enthusiast. When I am not building low-latency screen mirroring solutions like CastDrive or managing the RSR-Projects F-Droid repository, I focus on original music production, rhythmic sound design, Casio keyboard synthesis, and audio-reactive visuals.
+                Separate from software releases under <strong>RSR-Projects</strong>, <strong>RSR Spectrum</strong> is dedicated to original human-composed electronic music without AI—spanning Italo Disco, GTA-inspired electronic moods, and Desi Fusion crafted in FL Studio 25 and FL Studio Mobile, alongside Casio MT-35 keyboard and MIDI controller experiments.
               </p>
               <div className="creator-badges">
-                <span className="badge badge-accent">Android &amp; Windows Software</span>
-                <span className="badge badge-subtle">Open-Source Creator</span>
-                <span className="badge badge-subtle">Music Production &amp; Sound Design</span>
-                <span className="badge badge-subtle">MIDI Technology &amp; Hardware</span>
-                <span className="badge badge-subtle">FL Studio &amp; GarageBand</span>
+                <span className="badge badge-accent">Original Human-Composed Music</span>
+                <span className="badge badge-subtle">Italo Disco &amp; Desi Fusion</span>
+                <span className="badge badge-subtle">FL Studio 25 &amp; Mobile</span>
+                <span className="badge badge-subtle">Casio MT-35 &amp; MIDI</span>
+                <span className="badge badge-subtle">ZGameEditor &amp; Vizzy</span>
               </div>
             </div>
           </div>
@@ -101,7 +125,7 @@ export const CreatorProfile: React.FC<CreatorProfileProps> = ({ onNavigateHome, 
                 </svg>
               </div>
               <h4>Original Music</h4>
-              <p>Composing original electronic, retro synthwave, heavy bass, and cultural fusion tracks under the RSR Spectrum moniker.</p>
+              <p>Composing original human-crafted electronic tracks spanning Italo Disco, retro synthwave, GTA-inspired grooves, and Desi Fusion under RSR Spectrum.</p>
             </div>
 
             <div className="interest-card" data-reveal data-reveal-delay="2">
@@ -113,7 +137,7 @@ export const CreatorProfile: React.FC<CreatorProfileProps> = ({ onNavigateHome, 
                 </svg>
               </div>
               <h4>Music Production</h4>
-              <p>Layering polyrhythmic drums, sub-bass textures, and melodic sound design using digital audio workstations including FL Studio and GarageBand.</p>
+              <p>Arranging polyrhythmic percussion, analog-style basslines, and melodic leads inside FL Studio 25, FL Studio Mobile, and GarageBand.</p>
             </div>
 
             <div className="interest-card" data-reveal data-reveal-delay="3">
@@ -127,7 +151,7 @@ export const CreatorProfile: React.FC<CreatorProfileProps> = ({ onNavigateHome, 
                 </svg>
               </div>
               <h4>MIDI Experiments</h4>
-              <p>Connecting physical hardware synthesizers, vintage Casio keyboards (MT-35), and custom controllers into modern digital production workflows.</p>
+              <p>Connecting Casio MT-35 keyboard sounds, DIY MIDI controller ideas, Dodo MIDI 2, Patcher, loopMIDI, and FL Studio Remote into live production setups.</p>
             </div>
 
             <div className="interest-card" data-reveal data-reveal-delay="4">
@@ -137,8 +161,8 @@ export const CreatorProfile: React.FC<CreatorProfileProps> = ({ onNavigateHome, 
                   <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
               </div>
-              <h4>Software Projects</h4>
-              <p>Architecting independent Android and Windows tools such as CastDrive for low-latency screen mirroring, multi-touch input, and audio streaming.</p>
+              <h4>RSR-Projects Software</h4>
+              <p>Separate engineering work building Android apps CastDrive, KnockDock, and GlassDroid Basic distributed via the signed RSR-FDroid repository.</p>
             </div>
 
             <div className="interest-card" data-reveal data-reveal-delay="5">
@@ -149,8 +173,8 @@ export const CreatorProfile: React.FC<CreatorProfileProps> = ({ onNavigateHome, 
                   <path d="M2 12h20"></path>
                 </svg>
               </div>
-              <h4>Creative Technology</h4>
-              <p>Bridging generative visual synthesis (ZGameEditor, Vizzy) with audio waveforms to craft synchronized music visualizer experiences.</p>
+              <h4>Audio-Reactive Visuals</h4>
+              <p>Bridging generative visual synthesis (ZGameEditor, Vizzy) with waveform energy to create synchronized visualizer releases on YouTube.</p>
             </div>
           </div>
         </div>

@@ -1,18 +1,22 @@
 import React from 'react';
 import { changelogData } from '../data/castdrive';
 import { knockDockChangelogData } from '../data/knockdock';
+import { glassDroidChangelogData } from '../data/glassdroid';
 
 interface ChangelogSectionProps {
-  appMode?: 'castdrive' | 'knockdock' | 'all';
+  appMode?: 'castdrive' | 'knockdock' | 'glassdroid' | 'all';
 }
 
 export const ChangelogSection: React.FC<ChangelogSectionProps> = ({ appMode = 'castdrive' }) => {
   const releases =
     appMode === 'knockdock'
       ? knockDockChangelogData.map(r => ({ ...r, appName: 'KnockDock' }))
+      : appMode === 'glassdroid'
+      ? glassDroidChangelogData.map(r => ({ ...r, appName: 'GlassDroid Basic' }))
       : appMode === 'castdrive'
       ? changelogData.map(r => ({ ...r, appName: 'CastDrive' }))
       : [
+          ...glassDroidChangelogData.map(r => ({ ...r, appName: 'GlassDroid Basic' })),
           ...knockDockChangelogData.map(r => ({ ...r, appName: 'KnockDock' })),
           ...changelogData.map(r => ({ ...r, appName: 'CastDrive' }))
         ];
@@ -23,14 +27,20 @@ export const ChangelogSection: React.FC<ChangelogSectionProps> = ({ appMode = 'c
         <div className="section-header" data-reveal>
           <span className="section-pretitle">Version History</span>
           <h2 className="section-title">
-            {appMode === 'knockdock' ? 'KnockDock Release Notes & Changelog' : 'Release Notes & Changelog'}
+            {appMode === 'knockdock'
+              ? 'KnockDock Release Notes & Changelog'
+              : appMode === 'glassdroid'
+              ? 'GlassDroid Basic Release Notes & Changelog'
+              : 'Release Notes & Changelog'}
           </h2>
           <p className="section-desc">
             {appMode === 'knockdock'
               ? 'Documented release history and verified updates for KnockDock (com.rsrprojects.knockdock).'
+              : appMode === 'glassdroid'
+              ? 'Documented release history and verified updates for GlassDroid Basic (com.rsrprojects.glassdroid).'
               : appMode === 'castdrive'
               ? 'Documented release history and verified updates for CastDrive and repository components.'
-              : 'Documented release history and verified updates for CastDrive, KnockDock, and repository components.'}
+              : 'Documented release history and verified updates for CastDrive, KnockDock, GlassDroid Basic, and repository components.'}
           </p>
         </div>
 
@@ -49,6 +59,8 @@ export const ChangelogSection: React.FC<ChangelogSectionProps> = ({ appMode = 'c
                     style={
                       release.appName === 'KnockDock'
                         ? { background: 'rgba(16, 185, 129, 0.16)', borderColor: 'rgba(16, 185, 129, 0.45)', color: '#34d399' }
+                        : release.appName === 'GlassDroid Basic'
+                        ? { background: 'rgba(168, 85, 247, 0.16)', borderColor: 'rgba(168, 85, 247, 0.45)', color: '#c084fc' }
                         : { background: 'rgba(6, 182, 212, 0.16)', borderColor: 'rgba(6, 182, 212, 0.45)', color: '#22d3ee' }
                     }
                   >

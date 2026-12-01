@@ -1,19 +1,31 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { androidScreenshots, pcScreenshots, knockDockScreenshots } from '../data/screenshots';
+import { androidScreenshots, pcScreenshots, knockDockScreenshots, glassDroidScreenshots } from '../data/screenshots';
 
 interface ScreenshotGalleryProps {
-  appMode?: 'castdrive' | 'knockdock' | 'all';
+  appMode?: 'castdrive' | 'knockdock' | 'glassdroid' | 'all';
 }
 
 export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ appMode = 'castdrive' }) => {
-  const defaultCategory = appMode === 'knockdock' ? 'knockdock' : 'android';
-  const [category, setCategory] = useState<'android' | 'pc' | 'knockdock'>(defaultCategory);
+  const defaultCategory =
+    appMode === 'knockdock'
+      ? 'knockdock'
+      : appMode === 'glassdroid'
+      ? 'glassdroid'
+      : 'android';
+
+  const [category, setCategory] = useState<'android' | 'pc' | 'knockdock' | 'glassdroid'>(defaultCategory);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Sync category if appMode changes
   useEffect(() => {
-    setCategory(appMode === 'knockdock' ? 'knockdock' : 'android');
+    setCategory(
+      appMode === 'knockdock'
+        ? 'knockdock'
+        : appMode === 'glassdroid'
+        ? 'glassdroid'
+        : 'android'
+    );
     setCurrentIndex(0);
   }, [appMode]);
 
@@ -22,10 +34,12 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ appMode = 
       ? androidScreenshots
       : category === 'pc'
       ? pcScreenshots
-      : knockDockScreenshots;
+      : category === 'knockdock'
+      ? knockDockScreenshots
+      : glassDroidScreenshots;
   const currentItem = currentList[currentIndex] || currentList[0];
 
-  const handleCategorySwitch = (cat: 'android' | 'pc' | 'knockdock') => {
+  const handleCategorySwitch = (cat: 'android' | 'pc' | 'knockdock' | 'glassdroid') => {
     if (cat === category) return;
     setCategory(cat);
     setCurrentIndex(0);
@@ -60,6 +74,8 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ appMode = 
       ? 'CastDrive Windows PC'
       : category === 'knockdock'
       ? 'KnockDock Android App'
+      : category === 'glassdroid'
+      ? 'GlassDroid Basic Android App'
       : 'CastDrive Android App';
 
   return (
@@ -68,14 +84,20 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ appMode = 
         <div className="section-header text-center" data-reveal>
           <span className="section-pretitle">Interface &amp; Capabilities</span>
           <h2 className="section-title">
-            {appMode === 'knockdock' ? 'KnockDock Verified Screenshots' : 'Verified App Screenshots'}
+            {appMode === 'knockdock'
+              ? 'KnockDock Verified Screenshots'
+              : appMode === 'glassdroid'
+              ? 'GlassDroid Basic Verified Screenshots'
+              : 'Verified App Screenshots'}
           </h2>
           <p className="section-desc">
             {appMode === 'knockdock'
               ? 'Direct captures from KnockDock v1.0 running on Android, showcasing the Kyant0 Liquid Glass UI, 60 FPS Sensor Lab, Gesture Trainer, and 30-Action Studio.'
+              : appMode === 'glassdroid'
+              ? 'Direct Fastlane captures from GlassDroid Basic v2.0.4 running on Android hardware, showcasing the optical Liquid Glass UI, Jelly Bottom Dock, and Glass & Motion Customizer.'
               : appMode === 'castdrive'
               ? 'Direct captures from active CastDrive builds running on Android hardware and Windows PCs.'
-              : 'Direct captures from active CastDrive and KnockDock builds running on Android hardware and Windows PCs.'}
+              : 'Direct captures from active CastDrive, KnockDock, and GlassDroid Basic builds running on Android hardware and Windows PCs.'}
           </p>
         </div>
 
@@ -127,11 +149,25 @@ export const ScreenshotGallery: React.FC<ScreenshotGalleryProps> = ({ appMode = 
               <span className="gallery-tab-badge">7 Captures</span>
             </button>
           )}
+
+          {(appMode === 'glassdroid' || appMode === 'all') && (
+            <button
+              className={`gallery-tab-btn ${category === 'glassdroid' ? 'active' : ''}`}
+              role="tab"
+              aria-selected={category === 'glassdroid'}
+              onClick={() => handleCategorySwitch('glassdroid')}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>GlassDroid Basic (Liquid Glass UI)</span>
+              <span className="gallery-tab-badge">9 Captures</span>
+            </button>
+          )}
         </div>
 
         <div className="gallery-container" data-reveal data-reveal-delay="2">
           <div className="gallery-main-view">
-            {/* Interactive Preview Frame - Click to Zoom preserved */}
             <div
               className={`gallery-preview-frame ${category === 'pc' ? 'frame-pc' : ''}`}
               onClick={() => setIsModalOpen(true)}

@@ -1,0 +1,4 @@
+• GlassDroid Basic v2.0.4 — Liquid Glass Edition (com.rsrprojects.glassdroid)
+• Optical Liquid Glass surfaces with backdrop blur, corner lens refraction, chromatic dispersion, and adaptive tinting
+• Hold-and-swipe floating bottom navigation dock with elastic squish physics and fluid spring animations
+• Built-in Glass & Motion Customizer alongside F-Droid Basic repository verification, search, and SessionInstaller updates

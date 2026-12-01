@@ -6,6 +6,8 @@ import { AmbientBackground } from './components/AmbientBackground';
 import { ScrollHUD } from './components/ScrollHUD';
 import { HomePage } from './pages/HomePage';
 import { KnockDockPage } from './pages/KnockDockPage';
+import { GlassDroidPage } from './pages/GlassDroidPage';
+import { AboutCreatorPage } from './pages/AboutCreatorPage';
 import { CreatorPage } from './pages/CreatorPage';
 import { StandalonePage } from './pages/StandalonePage';
 
@@ -16,8 +18,14 @@ export const App: React.FC = () => {
     if (path.includes('standalone') || hash.includes('/standalone') || hash.includes('standalone')) {
       return 'standalone';
     }
+    if (path.includes('glassdroid') || hash.includes('/glassdroid')) {
+      return 'glassdroid';
+    }
     if (path.includes('knockdock') || hash.includes('/knockdock')) {
       return 'knockdock';
+    }
+    if (path.includes('about') || hash.includes('/about')) {
+      return 'about';
     }
     if (path.includes('creator') || hash.includes('/creator') || hash.includes('creator')) {
       return 'creator';
@@ -65,6 +73,8 @@ export const App: React.FC = () => {
     // Update URL without breaking static GitHub Pages routing
     let targetUrl = './';
     if (page === 'knockdock') targetUrl = './knockdock.html';
+    if (page === 'glassdroid') targetUrl = './glassdroid.html';
+    if (page === 'about') targetUrl = './about.html';
     if (page === 'creator') targetUrl = './creator.html';
     if (page === 'standalone') targetUrl = './standalone.html';
 
@@ -97,12 +107,28 @@ export const App: React.FC = () => {
   // Sync document title and meta description based on current page
   useEffect(() => {
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (currentPage === 'creator') {
-      document.title = 'Creator & Music • RSR Spectrum • RSR-Projects';
+    if (currentPage === 'about') {
+      document.title = 'About the Creator • RSR-Projects';
       if (metaDesc) {
         metaDesc.setAttribute(
           'content',
-          'Discover original music releases, YouTube channel @RSR_Spectrum, studio sessions, and creative technology by the developer of RSR-Projects and CastDrive.'
+          'About the independent developer behind RSR-Projects: CastDrive, KnockDock, GlassDroid Basic, ESP32-S3 cyberdeck experiments, Linux setups, and Find Me Online.'
+        );
+      }
+    } else if (currentPage === 'creator') {
+      document.title = 'RSR Spectrum • Original Music & Audio Visualizers';
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'Original human-composed electronic music releases, YouTube channel @RSR_Spectrum, Casio MT-35 MIDI experiments, and studio visualizers.'
+        );
+      }
+    } else if (currentPage === 'glassdroid') {
+      document.title = 'GlassDroid Basic • Liquid Glass F-Droid Client • RSR-Projects';
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'GlassDroid Basic v2.0.4: F-Droid Basic fork with optical Liquid Glass UI, specular rim refraction, fluid physics animations, Material 3 styling, and F-Droid repository core.'
         );
       }
     } else if (currentPage === 'knockdock') {
@@ -118,7 +144,7 @@ export const App: React.FC = () => {
       if (metaDesc) {
         metaDesc.setAttribute(
           'content',
-          'Unified edition of RSR-Projects, CastDrive screen mirroring ecosystem, KnockDock acoustic desk macro controller, and RSR Spectrum creative music studio.'
+          'Unified edition of RSR-Projects: CastDrive, KnockDock, GlassDroid Basic, About the Creator, and RSR Spectrum.'
         );
       }
     } else {
@@ -126,7 +152,7 @@ export const App: React.FC = () => {
       if (metaDesc) {
         metaDesc.setAttribute(
           'content',
-          'Official repository and custom landing page for RSR-Projects Android applications, featuring CastDrive and automated F-Droid repository distribution.'
+          'Official repository and custom landing page for RSR-Projects Android applications, featuring CastDrive, KnockDock, GlassDroid Basic, and automated F-Droid repository distribution.'
         );
       }
     }
@@ -160,8 +186,10 @@ export const App: React.FC = () => {
       {currentPage === 'home' && (
         <HomePage
           onCopyText={handleCopyText}
+          onNavigateToAbout={() => navigateTo('about')}
           onNavigateToCreator={() => navigateTo('creator')}
           onNavigateToKnockDock={() => navigateTo('knockdock')}
+          onNavigateToGlassDroid={() => navigateTo('glassdroid')}
           onNavigateToSection={handleSectionJump}
         />
       )}
@@ -169,8 +197,31 @@ export const App: React.FC = () => {
       {currentPage === 'knockdock' && (
         <KnockDockPage
           onCopyText={handleCopyText}
+          onNavigateToAbout={() => navigateTo('about')}
           onNavigateToCreator={() => navigateTo('creator')}
           onNavigateToCastDrive={() => navigateTo('home')}
+          onNavigateToGlassDroid={() => navigateTo('glassdroid')}
+          onNavigateToSection={handleSectionJump}
+        />
+      )}
+
+      {currentPage === 'glassdroid' && (
+        <GlassDroidPage
+          onCopyText={handleCopyText}
+          onNavigateToAbout={() => navigateTo('about')}
+          onNavigateToCreator={() => navigateTo('creator')}
+          onNavigateToCastDrive={() => navigateTo('home')}
+          onNavigateToKnockDock={() => navigateTo('knockdock')}
+          onNavigateToSection={handleSectionJump}
+        />
+      )}
+
+      {currentPage === 'about' && (
+        <AboutCreatorPage
+          onNavigateToCastDrive={() => navigateTo('home')}
+          onNavigateToKnockDock={() => navigateTo('knockdock')}
+          onNavigateToGlassDroid={() => navigateTo('glassdroid')}
+          onNavigateToMusic={() => navigateTo('creator')}
           onNavigateToSection={handleSectionJump}
         />
       )}
@@ -178,6 +229,7 @@ export const App: React.FC = () => {
       {currentPage === 'creator' && (
         <CreatorPage
           onNavigateHome={() => navigateTo('home')}
+          onNavigateToAbout={() => navigateTo('about')}
           onNavigateToSection={handleSectionJump}
         />
       )}

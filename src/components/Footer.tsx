@@ -37,34 +37,38 @@ export const Footer: React.FC<FooterProps> = ({ currentPage, onNavigate }) => {
           </div>
 
           <div className="footer-col">
-            <h5>CastDrive &amp; KnockDock</h5>
+            <h5>Applications</h5>
             <ul className="footer-links">
               <li><a href="./index.html" onClick={(e) => { e.preventDefault(); onNavigate('home'); }}>CastDrive Webpage</a></li>
               <li><a href="./knockdock.html" onClick={(e) => { e.preventDefault(); onNavigate('knockdock'); }}>KnockDock Webpage</a></li>
-              <li><a href="https://github.com/RSR-Projects/CastDrive" target="_blank" rel="noopener noreferrer">CastDrive Source Code</a></li>
+              <li><a href="./glassdroid.html" onClick={(e) => { e.preventDefault(); onNavigate('glassdroid'); }}>GlassDroid Webpage</a></li>
               <li><a href="./fdroid/repo/CastDrive.apk" download>CastDrive.apk (v2.0.0)</a></li>
-              <li><a href="https://github.com/RSR-Projects/CastDrive/releases/download/v2.0.0/CastDrivePC.exe">CastDrivePC.exe (Windows)</a></li>
-              <li><a href="https://github.com/RSR-Projects/KnockDock" target="_blank" rel="noopener noreferrer">KnockDock Source Code</a></li>
               <li><a href="./fdroid/repo/KnockDock.apk" download>KnockDock.apk (v1.0)</a></li>
+              <li><a href="./fdroid/repo/GlassDroid.apk" download>GlassDroid.apk (v2.0.4)</a></li>
+              <li><a href="https://github.com/RSR-Projects/CastDrive/releases/download/v2.0.0/CastDrivePC.exe">CastDrivePC.exe (Windows)</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h5>Creator &amp; Music</h5>
+            <h5>Creator &amp; Online</h5>
             <ul className="footer-links">
-              <li><a href="./creator.html" onClick={(e) => { e.preventDefault(); onNavigate('creator'); }}>About the Creator</a></li>
+              <li><a href="./about.html" onClick={(e) => { e.preventDefault(); onNavigate('about'); }}>About the Creator</a></li>
+              <li><a href="./creator.html" onClick={(e) => { e.preventDefault(); onNavigate('creator'); }}>RSR Spectrum (Music Page)</a></li>
+              <li><a href="https://github.com/RSR-Projects" target="_blank" rel="noopener noreferrer">GitHub (RSR-Projects)</a></li>
+              <li><a href="https://www.reddit.com/user/RSR_Creator/" target="_blank" rel="noopener noreferrer">Reddit (u/RSR_Creator)</a></li>
               <li><a href="https://www.youtube.com/@RSR_Spectrum" target="_blank" rel="noopener noreferrer">RSR Spectrum (YouTube)</a></li>
-              <li><a href="./creator.html#bts-section" onClick={(e) => { e.preventDefault(); onNavigate('creator', '#bts-section'); }}>Studio &amp; Visualizers</a></li>
-              <li><a href="https://www.youtube.com/@RSR_Spectrum/videos" target="_blank" rel="noopener noreferrer">Original Releases</a></li>
+              <li><a href="https://github.com/RSR-Projects/GlassDroid" target="_blank" rel="noopener noreferrer">GlassDroid Source Code</a></li>
+              <li><a href="https://github.com/RSR-Projects/KnockDock" target="_blank" rel="noopener noreferrer">KnockDock Source Code</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h5>Repository &amp; Legal</h5>
             <ul className="footer-links">
-              <li><a href="#fdroid-repo" onClick={() => onNavigate(currentPage === 'creator' ? 'home' : currentPage, '#fdroid-repo')}>Add Repository</a></li>
-              <li><a href="https://github.com/RSR-Projects/RSR-FDroid" target="_blank" rel="noopener noreferrer">RSR-FDroid Source</a></li>
-              <li><a href="https://github.com/RSR-Projects/RSR-FDroid/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT &amp; Apache-2.0 Licenses</a></li>
+              <li><a href="#fdroid-repo" onClick={() => onNavigate(currentPage === 'creator' || currentPage === 'about' ? 'home' : currentPage, '#fdroid-repo')}>Add Repository</a></li>
+              <li><a href="https://github.com/RSR-Projects/RSR-FDroid" target="_blank" rel="noopener noreferrer">Star RSR-FDroid on GitHub</a></li>
+              <li><a href="https://rsr-projects.github.io/RSR-FDroid/fdroid/repo" target="_blank" rel="noopener noreferrer">RSR-FDroid Repo URL</a></li>
+              <li><a href="https://github.com/RSR-Projects/RSR-FDroid/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT, Apache-2.0 &amp; GPL-3.0</a></li>
             </ul>
           </div>
         </div>
@@ -74,7 +78,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPage, onNavigate }) => {
           <p>
             {currentPage === 'creator' ? (
               <>
-                <strong>Disclaimer:</strong> RSR-Projects and RSR Spectrum are independent projects. FL Studio is a trademark of Image-Line Software. GarageBand and macOS are trademarks of Apple Inc. Android is a trademark of Google LLC. YouTube is a trademark of Google LLC.
+                <strong>Disclaimer:</strong> RSR-Projects and RSR Spectrum are independent creative identities. FL Studio is a trademark of Image-Line Software. GarageBand and macOS are trademarks of Apple Inc. Android is a trademark of Google LLC. YouTube is a trademark of Google LLC.
               </>
             ) : (
               <>
@@ -86,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPage, onNavigate }) => {
 
         <div className="footer-bottom">
           <div>
-            &copy; RSR-Projects &bull; RSR Spectrum. Released under the MIT &amp; Apache-2.0 Licenses.
+            &copy; RSR-Projects &bull; RSR Spectrum. Released under MIT, Apache-2.0, and GPL-3.0-or-later Licenses.
           </div>
           <button className="back-to-top" aria-label="Scroll back to top" onClick={scrollToTop}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
