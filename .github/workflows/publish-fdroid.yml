@@ -43,6 +43,15 @@ jobs:
           }
           echo "$KEYSTORE_BASE64" | base64 --decode > fdroid/keystore.jks
 
+      - name: Ensure release APKs are present
+        run: |
+          if [ ! -f fdroid/repo/GlassDroid.apk ]; then
+            echo "Downloading verified GlassDroid Basic v2.0.4 signed release APK..."
+            curl -fL --retry 3 --retry-delay 2 "https://github.com/RSR-Projects/GlassDroid/releases/download/v2.0.4/app-release.apk" -o fdroid/repo/GlassDroid.apk
+          fi
+          echo "d1daa30c7f6f3cd7b48e353912a91330ceae62c038e1bb2e61a1310f96a82f52  fdroid/repo/GlassDroid.apk" | sha256sum -c -
+          ls -lh fdroid/repo/*.apk
+
       - name: Generate F-Droid index
         working-directory: fdroid
         env:
@@ -50,6 +59,20 @@ jobs:
           REPO_KEY_PASSWORD: ${{ secrets.REPO_KEY_PASSWORD }}
         run: |
           fdroid update --create-metadata
+          python3 - <<'EOF'
+          import json
+          with open('repo/index-v1.json', 'r', encoding='utf-8') as f:
+              idx = json.load(f)
+          pkgs = set(idx.get('packages', {}).keys())
+          required = {
+              'com.aistudio.automirror.cxkmv',
+              'com.rsrprojects.knockdock',
+              'com.rsrprojects.glassdroid',
+          }
+          missing = required - pkgs
+          print('Indexed packages:', sorted(pkgs))
+          assert not missing, f'Missing packages from F-Droid index: {missing}'
+          EOF
 
       - name: Prepare website files
         run: |
